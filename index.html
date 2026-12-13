@@ -316,6 +316,7 @@ tr:hover td{background:#FBF8F1}
       <div class="logo" id="ll"></div>
       <div><h1>One workspace for attendance, pay, performance and equipment.</h1><p>Sign in with your role to see the workspace, numbers and tools that matter for the way you work.</p></div>
       <div class="demo">Demo environment · use the prefilled accounts in the role selector · password <b>password123</b></div>
+      <p id="demoNote" class="hide" style="font-size:12px;color:var(--muted);margin-top:14px">No live backend on this deployment · this is a browser-only demo · sign-in uses sample data</p>
     </div>
     <div class="lform"><div class="lbox">
       <div class="logo" id="lf" style="margin-bottom:22px"></div>
@@ -353,7 +354,7 @@ trainer:{n:'Priya Nair',t:'Lead Trainer',l:'Trainer',d:'Cohorts and sessions',na
 manager:{n:'Daniel Okafor',t:'Operations Manager',l:'Management',d:'Team and approvals',nav:'dashboard attendance invoices rankings meetings equipment directory reports'},
 admin:{n:'Sara Malik',t:'Finance and Admin',l:'Finance / Admin',d:'Payroll, assets, system',nav:'dashboard attendance invoices rankings meetings equipment directory reports'}};
 const P=[['John Carter','Engineering','Present',92],['Aisha Khan','Design','Present',96],['Marcus Lee','Engineering','Late',84],['Elena Petrova','Finance','Present',89],['Omar Siddiqui','Sales','Absent',78],['Grace Wu','Engineering','On leave',91],['Tom Becker','Operations','Present',87],['Priya Nair','Training','Present',94]];
-let role='employee',cur='dashboard',tab={},S={in:null,out:null,brk:false,last:Date.now(),act:0,idle:0,brkEnd:0,brkUsed:[],locked:false,grace:false,ev:[]};
+let role='employee';window.cur='dashboard';window.tab={};let S={in:null,out:null,brk:false,last:Date.now(),act:0,idle:0,brkEnd:0,brkUsed:[],locked:false,grace:false,ev:[]};
 let INV=[{id:'INV-1042',e:'John Carter',m:'October 2026',a:4200,s:'Approved'},{id:'INV-1031',e:'John Carter',m:'September 2026',a:4200,s:'Approved'},{id:'INV-1050',e:'Aisha Khan',m:'October 2026',a:4800,s:'Pending'},{id:'INV-1051',e:'Marcus Lee',m:'October 2026',a:3900,s:'Pending'},{id:'INV-1049',e:'Omar Siddiqui',m:'October 2026',a:3600,s:'Rejected'}];
 let MT=[{id:'MT-1',t:'Sprint planning',w:'Mon 16 Nov, 10:00',p:'Engineering team',s:'Confirmed',startsAt:'2026-11-16T10:00'},{id:'MT-2',t:'1:1 with manager',w:'Tue 17 Nov, 14:30',p:'Daniel Okafor',s:'Pending',startsAt:'2026-11-17T14:30'},{id:'MT-3',t:'Onboarding cohort 7',w:'Wed 18 Nov, 09:00',p:'Priya Nair, 12 trainees',s:'Confirmed',startsAt:'2026-11-18T09:00'}];
 let EQ=[{id:'REQ-88',e:'John Carter',i:'Laptop battery',k:'Repair',s:'Pending'},{id:'REQ-84',e:'Grace Wu',i:'Monitor 27"',k:'Upgrade',s:'Approved'}];
@@ -362,7 +363,172 @@ const INVV=[['MacBook Pro 14"','Laptop','AST-2041','John Carter','In use'],['Del
 const LOG=[['Fri 13 Nov','09:02','17:34','8h 32m','On time'],['Thu 12 Nov','09:41','17:10','7h 29m','Late'],['Wed 11 Nov','08:55','16:20','7h 25m','Early departure'],['Tue 10 Nov','08:58','17:30','8h 32m','On time'],['Mon 9 Nov','-','-','-','On leave']];
 let apiUser=null;
 const roleEmails={employee:'john@excellium.com',trainer:'priya@excellium.com',manager:'daniel@excellium.com',admin:'sara@excellium.com'};
-const api=async(path,options={})=>{const o={credentials:'same-origin',...options,headers:{...(options.body?{'Content-Type':'application/json'}:{}),...(options.headers||{})}};const r=await fetch(path,o);if(r.status===204)return null;const b=await r.json().catch(()=>({}));if(!r.ok)throw new Error(b.error||'The server could not complete that request');return b};
+/* ---------- offline demo backend (static hosting: no /api server) ---------- */
+const DEMO={"organization":{"name":"Excellium Global Services","workWeek":"Mon to Fri","standardStartTime":"09:00","inactivityLockMinutes":3},"users":[{"id":"usr_john","email":"john@excellium.com","name":"John Carter","role":"employee","title":"Software Engineer","department":"Engineering"},{"id":"usr_priya","email":"priya@excellium.com","name":"Priya Nair","role":"trainer","title":"Lead Trainer","department":"Training"},{"id":"usr_daniel","email":"daniel@excellium.com","name":"Daniel Okafor","role":"manager","title":"Operations Manager","department":"Operations"},{"id":"usr_sara","email":"sara@excellium.com","name":"Sara Malik","role":"admin","title":"Finance and Admin","department":"Finance"},{"id":"usr_aisha","email":"aisha@excellium.com","name":"Aisha Khan","role":"employee","title":"Product Designer","department":"Design"},{"id":"usr_marcus","email":"marcus@excellium.com","name":"Marcus Lee","role":"employee","title":"Software Engineer","department":"Engineering"},{"id":"usr_elena","email":"elena@excellium.com","name":"Elena Petrova","role":"employee","title":"Financial Analyst","department":"Finance"},{"id":"usr_omar","email":"omar@excellium.com","name":"Omar Siddiqui","role":"employee","title":"Account Executive","department":"Sales"},{"id":"usr_grace","email":"grace@excellium.com","name":"Grace Wu","role":"employee","title":"Platform Engineer","department":"Engineering"},{"id":"usr_tom","email":"tom@excellium.com","name":"Tom Becker","role":"employee","title":"Operations Specialist","department":"Operations"}],"attendance":[{"id":"att_1001","userId":"usr_john","date":"2026-11-13","clockIn":"2026-11-13T09:02:00.000Z","clockOut":"2026-11-13T17:34:00.000Z","breakMinutes":30,"status":"On time","activeSeconds":28120,"idleSeconds":520},{"id":"att_1002","userId":"usr_john","date":"2026-11-12","clockIn":"2026-11-12T09:41:00.000Z","clockOut":"2026-11-12T17:10:00.000Z","breakMinutes":30,"status":"Late","activeSeconds":24480,"idleSeconds":780},{"id":"att_1003","userId":"usr_john","date":"2026-11-11","clockIn":"2026-11-11T08:55:00.000Z","clockOut":"2026-11-11T16:20:00.000Z","breakMinutes":30,"status":"Early departure","activeSeconds":24300,"idleSeconds":900},{"id":"att_1004","userId":"usr_john","date":"2026-11-10","clockIn":"2026-11-10T08:58:00.000Z","clockOut":"2026-11-10T17:30:00.000Z","breakMinutes":30,"status":"On time","activeSeconds":27920,"idleSeconds":420},{"id":"att_1005","userId":"usr_aisha","date":"2026-11-16","clockIn":"2026-11-16T08:57:00.000Z","clockOut":null,"breakMinutes":0,"status":"Present","activeSeconds":22140,"idleSeconds":1320},{"id":"att_1006","userId":"usr_marcus","date":"2026-11-16","clockIn":"2026-11-16T09:42:00.000Z","clockOut":null,"breakMinutes":15,"status":"Late","activeSeconds":18120,"idleSeconds":2460},{"id":"att_1007","userId":"usr_elena","date":"2026-11-16","clockIn":"2026-11-16T08:49:00.000Z","clockOut":null,"breakMinutes":0,"status":"Present","activeSeconds":23520,"idleSeconds":810},{"id":"att_1008","userId":"usr_omar","date":"2026-11-16","clockIn":null,"clockOut":null,"breakMinutes":0,"status":"Absent","activeSeconds":0,"idleSeconds":0},{"id":"att_1009","userId":"usr_grace","date":"2026-11-16","clockIn":null,"clockOut":null,"breakMinutes":0,"status":"On leave","activeSeconds":0,"idleSeconds":0},{"id":"att_1010","userId":"usr_tom","date":"2026-11-16","clockIn":"2026-11-16T08:58:00.000Z","clockOut":null,"breakMinutes":0,"status":"Present","activeSeconds":20880,"idleSeconds":900}],"attendanceCorrections":[],"invoices":[{"id":"INV-1042","employeeId":"usr_john","month":"October 2026","amount":4200,"status":"Approved","paymentDetails":"Payroll transfer","documentName":null,"submittedAt":"2026-10-28T08:00:00.000Z","decidedAt":"2026-10-29T10:42:00.000Z","decidedBy":"usr_sara"},{"id":"INV-1031","employeeId":"usr_john","month":"September 2026","amount":4200,"status":"Approved","paymentDetails":"Payroll transfer","documentName":null,"submittedAt":"2026-09-27T08:00:00.000Z","decidedAt":"2026-09-28T11:20:00.000Z","decidedBy":"usr_sara"},{"id":"INV-1050","employeeId":"usr_aisha","month":"October 2026","amount":4800,"status":"Pending","paymentDetails":"Payroll transfer","documentName":null,"submittedAt":"2026-10-31T08:00:00.000Z","decidedAt":null,"decidedBy":null},{"id":"INV-1051","employeeId":"usr_marcus","month":"October 2026","amount":3900,"status":"Pending","paymentDetails":"Payroll transfer","documentName":null,"submittedAt":"2026-10-31T08:00:00.000Z","decidedAt":null,"decidedBy":null},{"id":"INV-1049","employeeId":"usr_omar","month":"October 2026","amount":3600,"status":"Rejected","paymentDetails":"Payroll transfer","documentName":null,"submittedAt":"2026-10-30T08:00:00.000Z","decidedAt":"2026-10-30T15:00:00.000Z","decidedBy":"usr_sara"}],"meetings":[{"id":"mtg_101","title":"Sprint planning","startsAt":"2026-11-16T10:00:00.000Z","participants":["usr_john","usr_daniel","usr_marcus","usr_grace"],"status":"Confirmed","createdBy":"usr_daniel"},{"id":"mtg_102","title":"1:1 with manager","startsAt":"2026-11-17T14:30:00.000Z","participants":["usr_john","usr_daniel"],"status":"Pending","createdBy":"usr_daniel"},{"id":"mtg_103","title":"Onboarding cohort 7","startsAt":"2026-11-18T09:00:00.000Z","participants":["usr_priya","usr_omar"],"status":"Confirmed","createdBy":"usr_priya"}],"equipmentRequests":[{"id":"REQ-88","employeeId":"usr_john","item":"Laptop battery","type":"Repair","reason":"Battery health is degraded.","status":"Pending","createdAt":"2026-11-15T10:00:00.000Z","decidedAt":null,"decidedBy":null},{"id":"REQ-84","employeeId":"usr_grace","item":"Monitor 27\"","type":"Upgrade","reason":"Required for platform monitoring.","status":"Approved","createdAt":"2026-11-11T10:00:00.000Z","decidedAt":"2026-11-12T13:00:00.000Z","decidedBy":"usr_daniel"}],"assets":[{"id":"AST-2041","name":"MacBook Pro 14\"","type":"Laptop","serialNumber":"C02XK1","assignedTo":"usr_john","status":"In use","issuedOn":"2025-01-12"},{"id":"AST-1190","name":"Dell U2723QE","type":"Monitor","serialNumber":"CN8841","assignedTo":"usr_grace","status":"In use","issuedOn":"2025-01-12"},{"id":"AST-3302","name":"iPhone 14","type":"Phone","serialNumber":"IP14-3302","assignedTo":"usr_tom","status":"In repair","issuedOn":"2025-04-04"},{"id":"AST-2077","name":"ThinkPad T14","type":"Laptop","serialNumber":"TP-2077","assignedTo":null,"status":"Available","issuedOn":null},{"id":"AST-4410","name":"Logitech MX Keys","type":"Keyboard","serialNumber":"MX-4410","assignedTo":"usr_aisha","status":"In use","issuedOn":"2025-05-18"}],"notifications":[{"id":"ntf_1001","userId":null,"audience":["manager","admin"],"message":"Invoice INV-1050 is waiting for approval","createdAt":"2026-11-16T09:50:00.000Z","readBy":[]},{"id":"ntf_1002","userId":null,"audience":["trainer","manager","admin"],"message":"Onboarding cohort 7 starts Wednesday","createdAt":"2026-11-16T08:00:00.000Z","readBy":[]},{"id":"ntf_1003","userId":null,"audience":["manager","admin"],"message":"Marcus Lee clocked in late","createdAt":"2026-11-16T09:42:00.000Z","readBy":["usr_daniel"]},{"id":"ntf_1004","userId":null,"audience":["employee","trainer","manager","admin"],"message":"Policy update: remote work days","createdAt":"2026-11-15T09:00:00.000Z","readBy":[]}]};
+const demoFmt={
+  user:u=>({id:u.id,email:u.email,name:u.name,role:u.role,title:u.title,department:u.department}),
+  invoice:i=>({...i,employee:demoUserById(i.employeeId),decidedByUser:demoUserById(i.decidedBy)}),
+  meeting:m=>({...m,creator:demoUserById(m.createdBy),participantDetails:m.participants.map(id=>demoUserById(id)).filter(Boolean)}),
+  request:r=>({...r,employee:demoUserById(r.employeeId),decidedByUser:demoUserById(r.decidedBy)}),
+  asset:a=>({...a,assignee:demoUserById(a.assignedTo)}),
+  notification:n=>({...n,read:n.readBy?n.readBy.includes(demoUser.id):false})
+};
+let demoUser=null,demoNoticeShown=false;
+const demoUserById=id=>{const u=DEMO.users.find(x=>x.id===id);return u?demoFmt.user(u):null};
+const demoIsManager=u=>u&&(u.role==='manager'||u.role==='admin');
+const demoToday=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const demoLate=()=>{const [h,m]=DEMO.organization.standardStartTime.split(':').map(Number);const d=new Date();return d.getHours()>h||(d.getHours()===h&&d.getMinutes()>m+5)};
+const demoNextId=(prefix,items)=>{const nums=items.map(i=>Number(String(i.id).replace(/^\D+/,''))).filter(Number.isFinite);return prefix+'-'+(Math.max(0,...nums)+1)};
+const demoFmtAttendance=a=>({...a,employee:demoUserById(a.userId),live:!!(a.clockIn&&!a.clockOut)});
+const currentRecord=()=>DEMO.attendance.find(r=>r.userId===demoUser.id&&r.date===demoToday()&&r.clockIn&&!r.clockOut)||null;
+const resolveParticipants=(participants,creatorId)=>{
+  if(!participants)return[creatorId];
+  const supplied=Array.isArray(participants)?participants:String(participants).split(',');
+  const ids=supplied.map(item=>{
+    const value=String(item).trim().toLowerCase();if(!value)return null;
+    const u=DEMO.users.find(c=>c.id===value||c.email.toLowerCase()===value||c.name.toLowerCase()===value);
+    if(!u)throw new Error('Unknown participant: '+String(item).trim());
+    return u.id;
+  }).filter(Boolean);
+  return[...new Set([creatorId,...ids])];
+};
+function demoNotice(){if(!demoNoticeShown){demoNoticeShown=true;const note=document.getElementById('demoNote');if(note)note.classList.remove('hide');toast('Demo mode — this deployment has no live backend; sign-in uses sample data')}}
+async function demoApi(path,options={}){
+  demoNotice();
+  const method=(options.method||'GET').toUpperCase();
+  let body={};
+  if(options.body)try{body=JSON.parse(options.body)}catch(e){}
+  const authPath=path.startsWith('/api/auth/');
+  if(!demoUser&&!authPath)throw new Error('Authentication required');
+  if(path==='/api/auth/login'&&method==='POST'){
+    const email=String(body.email||'').toLowerCase();
+    const user=DEMO.users.find(u=>u.email.toLowerCase()===email);
+    if(!user||String(body.password||'')!=='password123')throw new Error('Incorrect email or password');
+    if(body.role&&body.role!==user.role)throw new Error('This email does not belong to the selected role');
+    demoUser=user;
+    return {user:demoFmt.user(user),expiresAt:new Date(Date.now()+8*3600e3).toISOString()};
+  }
+  if(path==='/api/auth/logout'){demoUser=null;return null}
+  if(path==='/api/invoices'&&method==='GET'){
+    const items=(demoIsManager(demoUser)?DEMO.invoices:DEMO.invoices.filter(i=>i.employeeId===demoUser.id)).map(i=>demoFmt.invoice(i));
+    return{invoices:items};
+  }
+  if(path==='/api/invoices'&&method==='POST'){
+    const month=String(body.month||'').trim();if(!month)throw new Error('Month is required');
+    const amount=Number(body.amount);
+    if(!Number.isFinite(amount)||amount<=0||amount>1000000)throw new Error('Amount must be between 0 and 1,000,000');
+    const invoice={id:demoNextId('INV',DEMO.invoices),employeeId:demoUser.id,month:month.slice(0,50),amount:Math.round(amount*100)/100,status:'Pending',paymentDetails:typeof body.paymentDetails==='string'?body.paymentDetails.trim().slice(0,250):'',documentName:typeof body.documentName==='string'&&body.documentName.trim()?body.documentName.trim().slice(0,250):null,submittedAt:new Date().toISOString(),decidedAt:null,decidedBy:null};
+    DEMO.invoices.unshift(invoice);
+    return{invoice:demoFmt.invoice(invoice)};
+  }
+  const invPatch=path.match(/^\/api\/invoices\/([^/]+)$/);
+  if(invPatch&&method==='PATCH'){
+    if(!demoIsManager(demoUser))throw new Error('This action requires management access');
+    const invoice=DEMO.invoices.find(i=>i.id===decodeURIComponent(invPatch[1]));
+    if(!invoice)throw new Error('Invoice not found');
+    if(invoice.status!=='Pending')throw new Error('Only pending invoices can be decided');
+    if(!['Approved','Rejected'].includes(body.status))throw new Error('Invoice status must be Approved or Rejected');
+    invoice.status=body.status;invoice.decidedAt=new Date().toISOString();invoice.decidedBy=demoUser.id;
+    return{invoice:demoFmt.invoice(invoice)};
+  }
+  if(path==='/api/meetings'&&method==='GET'){
+    const items=(demoIsManager(demoUser)?DEMO.meetings:DEMO.meetings.filter(m=>m.createdBy===demoUser.id||m.participants.includes(demoUser.id))).map(m=>demoFmt.meeting(m));
+    return{meetings:items};
+  }
+  if(path==='/api/meetings'&&method==='POST'){
+    const title=String(body.title||'').trim();if(!title)throw new Error('Title is required');
+    if(Number.isNaN(new Date(body.startsAt).getTime()))throw new Error('Date and time must be a valid ISO date');
+    const meeting={id:demoNextId('mtg',DEMO.meetings),title:title.slice(0,140),startsAt:new Date(body.startsAt).toISOString(),participants:resolveParticipants(body.participants,demoUser.id),status:demoIsManager(demoUser)?'Confirmed':'Pending',createdBy:demoUser.id};
+    DEMO.meetings.unshift(meeting);
+    return{meeting:demoFmt.meeting(meeting)};
+  }
+  if((path==='/api/equipment'||path==='/api/equipment/requests')&&method==='GET'){
+    const requests=(demoIsManager(demoUser)?DEMO.equipmentRequests:DEMO.equipmentRequests.filter(r=>r.employeeId===demoUser.id)).map(r=>demoFmt.request(r));
+    const assets=(demoIsManager(demoUser)?DEMO.assets:DEMO.assets.filter(a=>a.assignedTo===demoUser.id)).map(a=>demoFmt.asset(a));
+    return{assets,requests};
+  }
+  if(path==='/api/equipment/requests'&&method==='POST'){
+    const item=String(body.item||'').trim();if(!item)throw new Error('Item is required');
+    const type=String(body.type||'').trim();
+    if(!['Replacement','Upgrade','Repair','Return'].includes(type))throw new Error('Request type is invalid');
+    const reason=String(body.reason||'').trim();if(!reason)throw new Error('Reason is required');
+    const request={id:demoNextId('REQ',DEMO.equipmentRequests),employeeId:demoUser.id,item:item.slice(0,150),type,reason:reason.slice(0,1000),status:'Pending',createdAt:new Date().toISOString(),decidedAt:null,decidedBy:null};
+    DEMO.equipmentRequests.unshift(request);
+    return{request:demoFmt.request(request)};
+  }
+  const eqPatch=path.match(/^\/api\/equipment\/requests\/([^/]+)$/);
+  if(eqPatch&&method==='PATCH'){
+    if(!demoIsManager(demoUser))throw new Error('This action requires management access');
+    const request=DEMO.equipmentRequests.find(r=>r.id===decodeURIComponent(eqPatch[1]));
+    if(!request)throw new Error('Equipment request not found');
+    if(request.status!=='Pending')throw new Error('Only pending requests can be decided');
+    if(!['Approved','Rejected'].includes(body.status))throw new Error('Request status must be Approved or Rejected');
+    request.status=body.status;request.decidedAt=new Date().toISOString();request.decidedBy=demoUser.id;
+    return{request:demoFmt.request(request)};
+  }
+  if(path==='/api/notifications'&&method==='GET'){
+    const items=DEMO.notifications
+      .filter(n=>n.userId===demoUser.id||(!n.userId&&(n.audience||[]).includes(demoUser.role)))
+      .sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt))
+      .map(n=>demoFmt.notification(n));
+    return{notifications:items};
+  }
+  if(path==='/api/notifications/read'&&method==='POST'){
+    DEMO.notifications.forEach(n=>{
+      if(!(n.userId===demoUser.id||(!n.userId&&(n.audience||[]).includes(demoUser.role))))return;
+      if(body.id&&n.id!==body.id)return;
+      if(!n.readBy.includes(demoUser.id))n.readBy.push(demoUser.id);
+    });
+    return null;
+  }
+  if(path==='/api/attendance'&&method==='GET'){
+    const records=DEMO.attendance.filter(r=>r.userId===demoUser.id).sort((a,b)=>b.date.localeCompare(a.date));
+    const current=currentRecord();
+    return{current:current?demoFmtAttendance(current):null,records:records.map(demoFmtAttendance),totals:{totalActiveSeconds:records.reduce((s,r)=>s+(r.activeSeconds||0),0),lateArrivals:records.filter(r=>r.status==='Late').length}};
+  }
+  if(path==='/api/attendance/clock-in'&&method==='POST'){
+    if(currentRecord())throw new Error('You are already clocked in');
+    const clockIn=new Date().toISOString();
+    const late=demoLate();
+    const existing=DEMO.attendance.find(r=>r.userId===demoUser.id&&r.date===demoToday());
+    let record;
+    if(existing){Object.assign(existing,{clockIn,clockOut:null,breakMinutes:0,breakStartedAt:null,breakEndsAt:null,activeSeconds:0,idleSeconds:0,status:late?'Late':'On time'});record=existing}
+    else{record={id:demoNextId('att',DEMO.attendance),userId:demoUser.id,date:demoToday(),clockIn,clockOut:null,breakMinutes:0,breakStartedAt:null,breakEndsAt:null,status:late?'Late':'On time',activeSeconds:0,idleSeconds:0};DEMO.attendance.unshift(record)}
+    return{attendance:demoFmtAttendance(record)};
+  }
+  if(path==='/api/attendance/clock-out'&&method==='POST'){
+    const record=currentRecord();
+    if(!record)throw new Error('You must be clocked in before clocking out');
+    if(record.breakStartedAt){record.breakMinutes=(record.breakMinutes||0)+Math.round((Date.now()-new Date(record.breakStartedAt).getTime())/60000);record.breakStartedAt=null;record.breakEndsAt=null}
+    record.clockOut=new Date().toISOString();
+    return{attendance:demoFmtAttendance(record)};
+  }
+  if(path==='/api/attendance/break'&&method==='POST'){
+    const record=currentRecord();
+    if(!record)throw new Error('You must be clocked in before starting a break');
+    if(body.action==='end'){
+      if(!record.breakStartedAt)throw new Error('No break is in progress');
+      record.breakMinutes=(record.breakMinutes||0)+Math.round((Date.now()-new Date(record.breakStartedAt).getTime())/60000);
+      record.breakStartedAt=null;record.breakEndsAt=null;
+    }else{
+      const minutes=Number(body.minutes);
+      if(![5,15].includes(minutes))throw new Error('Break must be 5 or 15 minutes');
+      if(record.breakStartedAt)throw new Error('A break is already in progress');
+      record.breakStartedAt=new Date().toISOString();
+      record.breakEndsAt=new Date(Date.now()+minutes*60000).toISOString();
+    }
+    return{attendance:demoFmtAttendance(record)};
+  }
+  if(path==='/api/attendance/corrections'&&method==='POST'){
+    const date=String(body.date||'').trim();if(!/^\d{4}-\d{2}-\d{2}$/.test(date))throw new Error('Date must use YYYY-MM-DD');
+    const reason=String(body.reason||'').trim();if(!reason)throw new Error('Reason is required');
+    const correction={id:demoNextId('cor',DEMO.attendanceCorrections),userId:demoUser.id,date,reason:reason.slice(0,1000),status:'Pending',createdAt:new Date().toISOString()};
+    DEMO.attendanceCorrections.unshift(correction);
+    return{correction};
+  }
+  throw new Error('The server could not complete that request');
+}
+const api=async(path,options={})=>{const o={credentials:'same-origin',...options,headers:{...(options.body?{'Content-Type':'application/json'}:{}),...(options.headers||{})}};let r;try{r=await fetch(path,o)}catch(e){return demoApi(path,options)}if(r.status===204)return null;const b=await r.json().catch(()=>null);if(b===null)return demoApi(path,options);if(!r.ok)throw new Error(b.error||'The server could not complete that request');return b};
 const fmtWhen=v=>{const d=new Date(v);return Number.isNaN(d)?v:d.toLocaleString([],{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})};
 const mapInvoice=i=>({id:i.id,e:i.employee?.name||'',m:i.month,a:i.amount,s:i.status});
 const mapMeeting=m=>({id:m.id,t:m.title,w:fmtWhen(m.startsAt),p:m.participantDetails.map(p=>p.name).join(', '),s:m.status,startsAt:m.startsAt});
@@ -383,7 +549,7 @@ const f=(l,i)=>`<label>${l}</label>${i}`;
 const LOGO=()=>`<div class="logo"><svg viewBox="0 0 383 418" aria-hidden="true"><g class="lg"><polygon points="67,0 383,0 320,88 120,88"/><polygon points="67,165 383,165 320,253 120,253"/><polygon points="67,329 383,329 320,418 125,418"/></g><g fill="#7747C7"><polygon points="0,88 67,0 120,88"/><polygon points="0,253 67,165 120,253"/><polygon points="0,418 67,329 125,418"/></g><g fill="#532A9B"><polygon points="0,88 120,88 62,163"/><polygon points="0,253 120,253 62,328"/></g></svg><div><b>EXCELLIUM</b><small>GLOBAL SERVICES</small></div></div>`;
 $('#bl').innerHTML=$('#ll').innerHTML=$('#lf').innerHTML=LOGO();
 /* ---------- activity tracking (unchanged logic) ---------- */
-let IDLE=180,LK=[];
+let LK=[];window.IDLE=180;
 const trk=()=>(role=='employee'||role=='trainer')&&!$('#app').classList.contains('hide');
 const hm=s=>Math.floor(s/3600)+'h '+String(Math.floor(s/60)%60).padStart(2,'0')+'m';
 const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
@@ -499,6 +665,8 @@ $('#roles').innerHTML=Object.keys(R).map(k=>`<button data-r="${k}" class="${k==r
 $('#roles').onclick=e=>{const b=e.target.closest('button');if(!b)return;role=b.dataset.r;document.querySelectorAll('#roles button').forEach(x=>x.classList.toggle('on',x==b));$('#em').value=roleEmails[role]};
 $('#go').onclick=async()=>{if(!$('#em').value||!$('#pw').value)return toast('Enter your email and password');const button=$('#go');button.disabled=true;button.textContent='Signing in…';try{const r=await api('/api/auth/login',{method:'POST',body:JSON.stringify({email:$('#em').value,password:$('#pw').value,role})});apiUser=r.user;role=r.user.role;R[role].n=r.user.name;R[role].t=r.user.title;await hydrate();const u=R[role];$('#login').classList.add('hide');$('#app').classList.remove('hide');$('#nmn').textContent=u.n;$('#ntm').textContent=u.t;$('#ar').textContent=init(u.n);$('#nav').innerHTML=u.nav.split(' ').map(link).join('')+'<span class="nav-sep"></span>'+link('notifications')+link('settings');go('dashboard')}catch(e){toast(e.message)}finally{button.disabled=false;button.textContent='Sign in'}};
 $('#out').onclick=async()=>{if(confirm('Sign out of Excellium?')){try{await api('/api/auth/logout',{method:'POST',body:'{}'})}catch(e){console.warn(e)}$('#app').classList.add('hide');$('#login').classList.remove('hide');apiUser=null}};
+/* expose inline-attribute handlers so they resolve in every environment */
+Object.assign(window,{$,go,link,cin,cout,brk,dec,eqd,newInv,newMt,newEq,dispute,dq,markAllRead,togAcc,toast});
 $('#nb').onclick=()=>$('#np').classList.toggle('open');
 document.addEventListener('keydown',e=>{if(e.key=='Escape'){$('#mo').classList.add('hide');$('#np').classList.remove('open')}});
 setInterval(()=>{const e=$('#tm');if(!e)return;const n=new Date();e.textContent=n.toLocaleTimeString([],{hour12:false});const w=$('#wk');if(w)w.textContent=S.in&&!S.out?'Working for '+Math.floor((n-S.in)/3600000)+'h '+Math.floor((n-S.in)/60000%60)+'m'+(S.brk?' (on break)':''):S.out?'Clocked out at '+tm(S.out):'Not clocked in'},1000);
