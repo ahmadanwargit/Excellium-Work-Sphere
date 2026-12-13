@@ -343,10 +343,10 @@ function managerDashboard(data) {
 async function serveStatic(request, response, url, projectRoot) {
   if (!['GET', 'HEAD'].includes(request.method)) throw new ApiError(405, 'Method not allowed');
   const decodedPath = decodeURIComponent(url.pathname);
-  const requestedPath = decodedPath === '/' ? 'Excellium Global Services frontend.html' : decodedPath.replace(/^\/+/, '');
+  const requestedPath = decodedPath === '/' ? 'index.html' : decodedPath.replace(/^\/+/, '');
   // The UI is self-contained. Deliberately expose only it, never source files,
   // local JSON data, or environment files that happen to share this directory.
-  if (requestedPath !== 'Excellium Global Services frontend.html') throw new ApiError(404, 'Not found');
+  if (requestedPath !== 'index.html') throw new ApiError(404, 'Not found');
   const candidate = resolve(projectRoot, normalize(requestedPath));
   if (!candidate.startsWith(`${projectRoot}/`) && candidate !== projectRoot) throw new ApiError(403, 'Forbidden');
   if (basename(candidate).startsWith('.')) throw new ApiError(404, 'Not found');

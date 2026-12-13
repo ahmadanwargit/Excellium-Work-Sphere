@@ -1,6 +1,6 @@
 # Excellium Work Sphere
 
-A self-contained full-stack demo for the Excellium Global Services portal. The original single-page interface remains in `Excellium Global Services frontend.html`; `server.mjs` now serves it and provides a session-protected REST API for its core workflows.
+A self-contained full-stack demo for the Excellium Global Services portal. The original single-page interface remains in `index.html`; `server.mjs` now serves it and provides a session-protected REST API for its core workflows.
 
 ## Run locally
 
@@ -40,7 +40,7 @@ The role selector in the UI fills these accounts automatically. Authentication u
 
 ### Runtime components
 
-- **Static UI:** `Excellium Global Services frontend.html` is served at `/`.
+- **Static UI:** `index.html` is served at `/`.
 - **HTTP API:** `server.mjs` uses Node's standard `http`, `crypto`, and `fs` modules. This keeps the demo portable and avoids a build step.
 - **Data store:** `backend/seed.mjs` defines the committed seed data. On the first start, the server creates `data/store.json` and performs atomic writes after every mutation.
 - **Authentication:** passwords are checked with Node's `scrypt` and `timingSafeEqual`; successful sign-ins receive an 8-hour, HttpOnly, SameSite=Lax session cookie. Sessions stay in server memory by design, so restarting the server ends active sessions.
